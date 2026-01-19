@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Conseils santé, actualités médicales et articles bien-être - Docsen Online">
+    <meta name="theme-color" content="#0D7377">
+    
+    <!-- Preconnect for fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    
+    <title>Conseils santé - Docsen Online</title>
+
+    <style>
+        /* ===========================================
+           ARTICLES PAGE STYLES
+           Mobile-first approach
+           =========================================== */
+
+        /* --- PAGE HEADER --- */
+        .articles-header {
+            background: linear-gradient(135deg, var(--color-primary-subtle) 0%, var(--bg-primary) 100%);
+            padding: var(--space-6) 0;
+        }
+
+        @media (min-width: 768px) {
+            .articles-header {
+                padding: var(--space-8) 0;
+            }
+        }
+
+        .articles-header__title {
+            font-size: var(--font-size-xl);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--space-2);
+        }
+
+        @media (min-width: 768px) {
+            .articles-header__title {
+                font-size: var(--font-size-2xl);
+            }
+        }
+
+        .articles-header__subtitle {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+        }
+
+        /* --- CATEGORIES FILTER --- */
+        .categories-filter {
+            display: flex;
+            gap: var(--space-2);
+            overflow-x: auto;
+            padding: var(--space-4) 0;
+            margin: 0 calc(var(--space-4) * -1);
+            padding-left: var(--space-4);
+            padding-right: var(--space-4);
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .categories-filter::-webkit-scrollbar {
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            .categories-filter {
+                justify-content: center;
+                flex-wrap: wrap;
+                margin: 0;
+                padding-left: 0;
+                padding-right: 0;
+            }
+        }
+
+        /* --- ARTICLES LIST GRID --- */
+        .articles-list-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-4);
+        }
+
+        @media (min-width: 576px) {
+            .articles-list-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .articles-list-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: var(--space-6);
+            }
+        }
+
+        /* --- ARTICLE LIST CARD --- */
+        .article-list-card {
+            background: var(--bg-primary);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--color-gray-100);
+            transition: all var(--transition-fast);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .article-list-card:hover {
+            border-color: var(--color-primary);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .article-list-card__image {
+            width: 100%;
+            height: 160px;
+            background: linear-gradient(135deg, var(--color-gray-100) 0%, var(--color-gray-50) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .article-list-card__image svg {
+            width: 48px;
+            height: 48px;
+            color: var(--color-gray-300);
+        }
+
+        .article-list-card__body {
+            padding: var(--space-4);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2);
+            flex: 1;
+        }
+
+        .article-list-card__badge {
+            display: inline-flex;
+            align-self: flex-start;
+            padding: var(--space-1) var(--space-2);
+            border-radius: var(--radius-sm);
+            font-size: 10px;
+            font-weight: var(--font-weight-semibold);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .article-list-card__badge--primary { background-color: var(--color-primary-subtle); color: var(--color-primary); }
+        .article-list-card__badge--success { background-color: var(--color-success-light); color: var(--color-success); }
+        .article-list-card__badge--warning { background-color: var(--color-warning-light); color: var(--color-warning-dark); }
+        .article-list-card__badge--danger { background-color: #FEE2E2; color: #DC2626; }
+        .article-list-card__badge--info { background-color: var(--color-info-light); color: var(--color-info); }
+        .article-list-card__badge--purple { background-color: #EDE9FE; color: #7C3AED; }
+
+        .article-list-card__title {
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-semibold);
+            line-height: var(--line-height-snug);
+        }
+
+        .article-list-card__title a {
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .article-list-card__title a:hover {
+            color: var(--color-primary);
+        }
+
+        .article-list-card__excerpt {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+            line-height: var(--line-height-relaxed);
+            flex: 1;
+        }
+
+        .article-list-card__meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: var(--font-size-xs);
+            color: var(--text-muted);
+            padding-top: var(--space-3);
+            border-top: 1px solid var(--color-gray-100);
+            margin-top: auto;
+        }
+
+        .article-list-card__author {
+            font-weight: var(--font-weight-medium);
+        }
+
+        .article-list-card__time {
+            display: flex;
+            align-items: center;
+            gap: var(--space-1);
+        }
+
+        .article-list-card__time svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        /* ===========================================
+           ARTICLE DETAIL VIEW
+           =========================================== */
+
+        .article-view.hidden {
+            display: none;
+        }
+
+        .articles-list-view.hidden {
+            display: none;
+        }
+
+        /* Article Header */
+        .article-detail-header {
+            background: linear-gradient(135deg, var(--color-primary-subtle) 0%, var(--bg-primary) 100%);
+            padding: var(--space-6) 0 var(--space-8);
+        }
+
+        @media (min-width: 768px) {
+            .article-detail-header {
+                padding: var(--space-8) 0 var(--space-10);
+            }
+        }
+
+        .article-detail-header__back {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+            margin-bottom: var(--space-4);
+            text-decoration: none;
+        }
+
+        .article-detail-header__back:hover {
+            color: var(--color-primary);
+        }
+
+        .article-detail-header__back svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .article-detail-header__badge {
+            display: inline-flex;
+            padding: var(--space-1) var(--space-3);
+            border-radius: var(--radius-sm);
+            font-size: var(--font-size-xs);
+            font-weight: var(--font-weight-semibold);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: var(--space-3);
+        }
+
+        .article-detail-header__title {
+            font-size: var(--font-size-xl);
+            font-weight: var(--font-weight-bold);
+            line-height: var(--line-height-tight);
+            margin-bottom: var(--space-4);
+            max-width: 700px;
+        }
+
+        @media (min-width: 768px) {
+            .article-detail-header__title {
+                font-size: var(--font-size-2xl);
+            }
+        }
+
+        .article-detail-header__meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: var(--space-4);
+        }
+
+        .article-detail-header__author {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+        }
+
+        .article-detail-header__author-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-full);
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .article-detail-header__author-avatar svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .article-detail-header__author-name {
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-semibold);
+            color: var(--text-primary);
+        }
+
+        .article-detail-header__author-role {
+            font-size: var(--font-size-xs);
+            color: var(--text-muted);
+        }
+
+        .article-detail-header__info {
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+        }
+
+        .article-detail-header__info-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-1);
+        }
+
+        .article-detail-header__info-item svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Article Content */
+        .article-content {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: var(--space-6) var(--space-4);
+        }
+
+        @media (min-width: 768px) {
+            .article-content {
+                padding: var(--space-10) var(--space-4);
+            }
+        }
+
+        .article-content p {
+            font-size: var(--font-size-base);
+            line-height: var(--line-height-relaxed);
+            color: var(--text-primary);
+            margin-bottom: var(--space-5);
+        }
+
+        .article-content h2 {
+            font-size: var(--font-size-lg);
+            font-weight: var(--font-weight-bold);
+            color: var(--text-primary);
+            margin-top: var(--space-8);
+            margin-bottom: var(--space-4);
+        }
+
+        .article-content ul, .article-content ol {
+            margin-bottom: var(--space-5);
+            padding-left: var(--space-5);
+        }
+
+        .article-content li {
+            font-size: var(--font-size-base);
+            line-height: var(--line-height-relaxed);
+            margin-bottom: var(--space-2);
+        }
+
+        /* Article Actions */
+        .article-actions {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-3);
+            padding: var(--space-6) 0;
+            border-top: 1px solid var(--color-gray-100);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .article-actions__btn {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            padding: var(--space-2) var(--space-4);
+            border-radius: var(--radius-md);
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-medium);
+            color: var(--text-secondary);
+            background: var(--color-gray-50);
+            border: 1px solid var(--color-gray-100);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .article-actions__btn:hover {
+            background: var(--color-primary-subtle);
+            color: var(--color-primary);
+            border-color: var(--color-primary-light);
+        }
+
+        .article-actions__btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Reading Progress Bar */
+        .reading-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-primary-dark));
+            z-index: 1000;
+            transition: width 0.1s ease-out;
+        }
+
+        /* Article Detail Badge Colors */
+        .article-detail-header__badge--primary { background-color: var(--color-primary-subtle); color: var(--color-primary); }
+        .article-detail-header__badge--success { background-color: var(--color-success-light); color: var(--color-success); }
+        .article-detail-header__badge--warning { background-color: var(--color-warning-light); color: var(--color-warning-dark); }
+        .article-detail-header__badge--danger { background-color: #FEE2E2; color: #DC2626; }
+        .article-detail-header__badge--info { background-color: var(--color-info-light); color: var(--color-info); }
+        .article-detail-header__badge--purple { background-color: #EDE9FE; color: #7C3AED; }
+
+        /* Enhanced Article Content Typography */
+        .article-content {
+            font-family: var(--font-body);
+        }
+
+        .article-content p:first-of-type {
+            font-size: var(--font-size-lg);
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        @media (min-width: 768px) {
+            .article-content p:first-of-type {
+                font-size: var(--font-size-xl);
+            }
+        }
+
+        .article-content h2:first-of-type {
+            margin-top: var(--space-6);
+        }
+
+        .article-content blockquote {
+            margin: var(--space-6) 0;
+            padding: var(--space-4) var(--space-5);
+            border-left: 4px solid var(--color-primary);
+            background: var(--color-gray-50);
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .article-content strong {
+            color: var(--text-primary);
+            font-weight: var(--font-weight-semibold);
+        }
+
+        /* Article CTA Box */
+        .article-cta {
+            background: linear-gradient(135deg, var(--color-primary-subtle) 0%, var(--color-primary-light) 100%);
+            border-radius: var(--radius-lg);
+            padding: var(--space-6);
+            margin: var(--space-8) auto;
+            max-width: 700px;
+            text-align: center;
+        }
+
+        .article-cta__title {
+            font-size: var(--font-size-lg);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--space-2);
+        }
+
+        .article-cta__text {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+            margin-bottom: var(--space-4);
+        }
+
+        /* Related Articles */
+        .related-articles {
+            background: var(--color-gray-50);
+            padding: var(--space-8) 0;
+        }
+
+        .related-articles__title {
+            font-size: var(--font-size-lg);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--space-5);
+        }
+
+        .related-articles__grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-4);
+        }
+
+        @media (min-width: 768px) {
+            .related-articles__grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Empty State */
+        .articles-empty {
+            text-align: center;
+            padding: var(--space-10) var(--space-4);
+        }
+
+        .articles-empty__icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto var(--space-4);
+            color: var(--color-gray-300);
+        }
+
+        .articles-empty__title {
+            font-size: var(--font-size-lg);
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: var(--space-2);
+        }
+
+        .articles-empty__text {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <!-- Header -->
+        <header class="page__header header">
+            <div class="container header__container">
+                <a href="index.html" class="header__back-btn" aria-label="Retour à l'accueil">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                </a>
+                
+                <a href="index.html" class="header__logo" aria-label="Docsen Online - Accueil">
+                    <svg class="header__logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <rect width="40" height="40" rx="10" fill="currentColor" fill-opacity="0.1"/>
+                        <path d="M20 8C13.373 8 8 13.373 8 20C8 26.627 13.373 32 20 32C26.627 32 32 26.627 32 20C32 13.373 26.627 8 20 8ZM21.5 26H18.5V21.5H14V18.5H18.5V14H21.5V18.5H26V21.5H21.5V26Z" fill="currentColor"/>
+                    </svg>
+                    <span class="header__logo-text">Docsen <span>Online</span></span>
+                </a>
+                
+                <div class="header__auth-btns">
+                    <a href="auth.html?section=login" class="header__auth-btn">Connexion</a>
+                    <a href="auth.html?section=register" class="header__auth-btn header__auth-btn--primary">Inscription</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="page__main">
+            <!-- ===================== ARTICLES LIST VIEW ===================== -->
+            <div class="articles-list-view" id="articlesListView">
+                <!-- Header -->
+                <section class="articles-header">
+                    <div class="container">
+                        <h1 class="articles-header__title">Conseils santé</h1>
+                        <p class="articles-header__subtitle">Articles, actualités et conseils pour votre bien-être</p>
+                        
+                        <!-- Categories Filter -->
+                        <div class="categories-filter" id="categoriesFilter">
+                            <button type="button" class="chip chip--active" data-category="all">Tous</button>
+                            <!-- Categories will be inserted by JavaScript -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Articles Grid -->
+                <section class="section">
+                    <div class="container">
+                        <div class="articles-list-grid" id="articlesGrid">
+                            <!-- Articles will be inserted by JavaScript -->
+                        </div>
+
+                        <!-- Empty State -->
+                        <div class="articles-empty hidden" id="articlesEmpty">
+                            <svg class="articles-empty__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                                <line x1="16" y1="13" x2="8" y2="13"/>
+                                <line x1="16" y1="17" x2="8" y2="17"/>
+                            </svg>
+                            <h3 class="articles-empty__title">Aucun article trouvé</h3>
+                            <p class="articles-empty__text">Essayez une autre catégorie</p>
+                        </div>
+
+                        <!-- Loading State -->
+                        <div class="loading-state hidden" id="articlesLoading">
+                            <div class="spinner" style="margin: var(--space-8) auto;"></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- ===================== ARTICLE DETAIL VIEW ===================== -->
+            <div class="article-view hidden" id="articleView">
+                <!-- Reading Progress Bar -->
+                <div class="reading-progress" id="readingProgress"></div>
+
+                <!-- Article Header -->
+                <section class="article-detail-header">
+                    <div class="container">
+                        <a href="articles.html" class="article-detail-header__back" id="backToArticles">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="19" y1="12" x2="5" y2="12"></line>
+                                <polyline points="12 19 5 12 12 5"></polyline>
+                            </svg>
+                            Retour aux articles
+                        </a>
+                        
+                        <div class="article-detail-header__badge" id="articleBadge">Prévention</div>
+                        <h1 class="article-detail-header__title" id="articleTitle">Titre de l'article</h1>
+                        
+                        <div class="article-detail-header__meta">
+                            <div class="article-detail-header__author">
+                                <div class="article-detail-header__author-avatar">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M18 20a6 6 0 0 0-12 0"/>
+                                        <circle cx="12" cy="10" r="4"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="article-detail-header__author-name" id="articleAuthor">Dr. Auteur</p>
+                                    <p class="article-detail-header__author-role" id="articleAuthorRole">Spécialité</p>
+                                </div>
+                            </div>
+                            <div class="article-detail-header__info">
+                                <span class="article-detail-header__info-item">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                        <line x1="16" y1="2" x2="16" y2="6"/>
+                                        <line x1="8" y1="2" x2="8" y2="6"/>
+                                        <line x1="3" y1="10" x2="21" y2="10"/>
+                                    </svg>
+                                    <span id="articleDate">19 janv. 2026</span>
+                                </span>
+                                <span class="article-detail-header__info-item">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <polyline points="12 6 12 12 16 14"/>
+                                    </svg>
+                                    <span id="articleReadTime">5 min</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Article Content -->
+                <article class="article-content" id="articleContent">
+                    <!-- Content will be inserted by JavaScript -->
+                </article>
+
+                <!-- Article CTA -->
+                <div class="article-cta">
+                    <h3 class="article-cta__title">Besoin d'une consultation ?</h3>
+                    <p class="article-cta__text">Prenez rendez-vous avec un médecin spécialiste en quelques clics</p>
+                    <a href="search.html" class="btn btn--primary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 18px; height: 18px;">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                        Prendre rendez-vous
+                    </a>
+                </div>
+
+                <!-- Article Actions -->
+                <div class="article-actions">
+                    <button type="button" class="article-actions__btn" id="shareArticleBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="18" cy="5" r="3"></circle>
+                            <circle cx="6" cy="12" r="3"></circle>
+                            <circle cx="18" cy="19" r="3"></circle>
+                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                        </svg>
+                        Partager
+                    </button>
+                    <button type="button" class="article-actions__btn" id="bookmarkArticleBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                        </svg>
+                        Sauvegarder
+                    </button>
+                </div>
+
+                <!-- Related Articles -->
+                <section class="related-articles">
+                    <div class="container">
+                        <h2 class="related-articles__title">Articles similaires</h2>
+                        <div class="related-articles__grid" id="relatedArticles">
+                            <!-- Related articles will be inserted by JavaScript -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="page__footer" style="background-color: var(--color-gray-100); padding: var(--space-4) 0;">
+            <div class="container text-center">
+                <p style="font-size: var(--font-size-xs); color: var(--text-muted);">
+                    © 2026 Docsen Online
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <!-- Scripts -->
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/services.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script>
+        /**
+         * Articles Page Controller
+         */
+        const ArticlesPage = {
+            // State
+            currentCategory: 'all',
+            currentArticle: null,
+            scrollHandler: null,
+
+            /**
+             * Initialize the page
+             */
+            async init() {
+                // Check URL for article ID
+                const urlParams = new URLSearchParams(window.location.search);
+                const articleId = urlParams.get('id');
+                
+                if (articleId) {
+                    await this.showArticle(articleId);
+                } else {
+                    await this.showArticlesList();
+                }
+                
+                this.bindEvents();
+            },
+
+            /**
+             * Bind event handlers
+             */
+            bindEvents() {
+                // Category filter
+                DOM.onAll('.chip[data-category]', 'click', (e) => {
+                    this.filterByCategory(e.target.dataset.category);
+                });
+
+                // Back to articles
+                DOM.on('#backToArticles', 'click', (e) => {
+                    e.preventDefault();
+                    history.pushState({}, '', 'articles.html');
+                    this.showArticlesList();
+                });
+
+                // Share article
+                DOM.on('#shareArticleBtn', 'click', () => this.shareArticle());
+                
+                // Bookmark article
+                DOM.on('#bookmarkArticleBtn', 'click', () => this.bookmarkArticle());
+
+                // Handle browser back/forward
+                window.addEventListener('popstate', () => {
+                    const urlParams = new URLSearchParams(window.location.search);
+                    const articleId = urlParams.get('id');
+                    
+                    if (articleId) {
+                        this.showArticle(articleId);
+                    } else {
+                        this.showArticlesList();
+                    }
+                });
+            },
+
+            /**
+             * Update reading progress bar
+             */
+            updateReadingProgress() {
+                const progressBar = DOM.$('#readingProgress');
+                const articleContent = DOM.$('#articleContent');
+                
+                if (!progressBar || !articleContent) return;
+                
+                const contentRect = articleContent.getBoundingClientRect();
+                const windowHeight = window.innerHeight;
+                const contentTop = contentRect.top + window.scrollY;
+                const contentHeight = contentRect.height;
+                
+                const scrolled = window.scrollY - contentTop + windowHeight * 0.3;
+                const progress = Math.min(Math.max((scrolled / contentHeight) * 100, 0), 100);
+                
+                progressBar.style.width = `${progress}%`;
+            },
+
+            /**
+             * Start tracking reading progress
+             */
+            startProgressTracking() {
+                this.scrollHandler = () => this.updateReadingProgress();
+                window.addEventListener('scroll', this.scrollHandler, { passive: true });
+                this.updateReadingProgress();
+            },
+
+            /**
+             * Stop tracking reading progress
+             */
+            stopProgressTracking() {
+                if (this.scrollHandler) {
+                    window.removeEventListener('scroll', this.scrollHandler);
+                    this.scrollHandler = null;
+                }
+                const progressBar = DOM.$('#readingProgress');
+                if (progressBar) {
+                    progressBar.style.width = '0%';
+                }
+            },
+
+            /**
+             * Show articles list view
+             */
+            async showArticlesList() {
+                const listView = DOM.$('#articlesListView');
+                const articleView = DOM.$('#articleView');
+                
+                // Stop progress tracking when leaving article
+                this.stopProgressTracking();
+                
+                DOM.show(listView);
+                DOM.hide(articleView);
+                
+                document.title = 'Conseils santé - Docsen Online';
+                
+                await this.loadCategories();
+                await this.loadArticles();
+            },
+
+            /**
+             * Load categories
+             */
+            async loadCategories() {
+                const categories = await ApiService.getArticleCategories();
+                const filter = DOM.$('#categoriesFilter');
+                
+                if (!filter) return;
+                
+                // Keep "Tous" button, add categories
+                const allBtn = filter.querySelector('[data-category="all"]');
+                filter.innerHTML = '';
+                if (allBtn) filter.appendChild(allBtn);
+                
+                categories.forEach(cat => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'chip';
+                    btn.dataset.category = cat.id;
+                    btn.textContent = cat.name;
+                    
+                    if (cat.id === this.currentCategory) {
+                        btn.classList.add('chip--active');
+                    }
+                    
+                    btn.addEventListener('click', () => this.filterByCategory(cat.id));
+                    filter.appendChild(btn);
+                });
+            },
+
+            /**
+             * Load articles
+             */
+            async loadArticles() {
+                const grid = DOM.$('#articlesGrid');
+                const empty = DOM.$('#articlesEmpty');
+                const loading = DOM.$('#articlesLoading');
+                
+                if (!grid) return;
+                
+                DOM.show(loading);
+                DOM.hide(empty);
+                grid.innerHTML = '';
+                
+                try {
+                    const filters = {};
+                    if (this.currentCategory !== 'all') {
+                        filters.category = this.currentCategory;
+                    }
+                    
+                    const articles = await ApiService.getArticles(filters);
+                    
+                    DOM.hide(loading);
+                    
+                    if (articles.length === 0) {
+                        DOM.show(empty);
+                        return;
+                    }
+                    
+                    articles.forEach(article => {
+                        grid.appendChild(this.createArticleCard(article));
+                    });
+                    
+                } catch (error) {
+                    console.error('Error loading articles:', error);
+                    DOM.hide(loading);
+                    Toast.error('Erreur lors du chargement des articles');
+                }
+            },
+
+            /**
+             * Create article card element
+             */
+            createArticleCard(article) {
+                const card = document.createElement('article');
+                card.className = 'article-list-card';
+                
+                const badgeClass = `article-list-card__badge--${article.categoryInfo?.color || 'primary'}`;
+                const dateFormatted = new Date(article.publishedAt).toLocaleDateString('fr-FR', {
+                    day: 'numeric',
+                    month: 'short',
+                    year: 'numeric'
+                });
+                
+                card.innerHTML = `
+                    <div class="article-list-card__image">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                        </svg>
+                    </div>
+                    <div class="article-list-card__body">
+                        <span class="article-list-card__badge ${badgeClass}">${article.categoryInfo?.name || 'Article'}</span>
+                        <h3 class="article-list-card__title">
+                            <a href="articles.html?id=${article.id}">${article.title}</a>
+                        </h3>
+                        <p class="article-list-card__excerpt">${article.excerpt}</p>
+                        <div class="article-list-card__meta">
+                            <span class="article-list-card__author">${article.author}</span>
+                            <span class="article-list-card__time">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <polyline points="12 6 12 12 16 14"/>
+                                </svg>
+                                ${article.readTime} min
+                            </span>
+                        </div>
+                    </div>
+                `;
+                
+                // Handle click on card (except link)
+                card.addEventListener('click', (e) => {
+                    if (e.target.tagName !== 'A') {
+                        this.navigateToArticle(article.id);
+                    }
+                });
+                
+                return card;
+            },
+
+            /**
+             * Navigate to article
+             */
+            navigateToArticle(articleId) {
+                history.pushState({}, '', `articles.html?id=${articleId}`);
+                this.showArticle(articleId);
+            },
+
+            /**
+             * Filter by category
+             */
+            async filterByCategory(category) {
+                this.currentCategory = category;
+                
+                // Update active state
+                DOM.$$('.chip[data-category]').forEach(btn => {
+                    btn.classList.toggle('chip--active', btn.dataset.category === category);
+                });
+                
+                await this.loadArticles();
+            },
+
+            /**
+             * Show single article view
+             */
+            async showArticle(articleId) {
+                const listView = DOM.$('#articlesListView');
+                const articleView = DOM.$('#articleView');
+                
+                try {
+                    const article = await ApiService.getArticle(articleId);
+                    
+                    if (!article) {
+                        Toast.error('Article non trouvé');
+                        this.showArticlesList();
+                        return;
+                    }
+                    
+                    this.currentArticle = article;
+                    
+                    // Update page
+                    DOM.hide(listView);
+                    DOM.show(articleView);
+                    
+                    // Update document title
+                    document.title = `${article.title} - Docsen Online`;
+                    
+                    // Populate content
+                    this.populateArticle(article);
+                    
+                    // Load related articles
+                    await this.loadRelatedArticles(articleId);
+                    
+                    // Scroll to top
+                    window.scrollTo(0, 0);
+                    
+                    // Start reading progress tracking
+                    setTimeout(() => this.startProgressTracking(), 100);
+                    
+                } catch (error) {
+                    console.error('Error loading article:', error);
+                    Toast.error('Erreur lors du chargement de l\'article');
+                }
+            },
+
+            /**
+             * Populate article content
+             */
+            populateArticle(article) {
+                const badgeEl = DOM.$('#articleBadge');
+                const titleEl = DOM.$('#articleTitle');
+                const authorEl = DOM.$('#articleAuthor');
+                const authorRoleEl = DOM.$('#articleAuthorRole');
+                const dateEl = DOM.$('#articleDate');
+                const readTimeEl = DOM.$('#articleReadTime');
+                const contentEl = DOM.$('#articleContent');
+                
+                const badgeColor = article.categoryInfo?.color || 'primary';
+                
+                if (badgeEl) {
+                    badgeEl.textContent = article.categoryInfo?.name || 'Article';
+                    badgeEl.className = `article-detail-header__badge article-detail-header__badge--${badgeColor}`;
+                }
+                if (titleEl) titleEl.textContent = article.title;
+                if (authorEl) authorEl.textContent = article.author;
+                if (authorRoleEl) authorRoleEl.textContent = article.authorRole;
+                if (dateEl) {
+                    dateEl.textContent = new Date(article.publishedAt).toLocaleDateString('fr-FR', {
+                        day: 'numeric',
+                        month: 'long',
+                        year: 'numeric'
+                    });
+                }
+                if (readTimeEl) readTimeEl.textContent = `${article.readTime} min de lecture`;
+                if (contentEl) contentEl.innerHTML = article.content;
+            },
+
+            /**
+             * Load related articles
+             */
+            async loadRelatedArticles(articleId) {
+                const container = DOM.$('#relatedArticles');
+                if (!container) return;
+                
+                try {
+                    const related = await ApiService.getRelatedArticles(articleId, 3);
+                    
+                    container.innerHTML = '';
+                    
+                    related.forEach(article => {
+                        const card = this.createArticleCard(article);
+                        container.appendChild(card);
+                    });
+                    
+                } catch (error) {
+                    console.error('Error loading related articles:', error);
+                }
+            },
+
+            /**
+             * Share article
+             */
+            shareArticle() {
+                if (!this.currentArticle) return;
+                
+                const url = window.location.href;
+                const text = `${this.currentArticle.title} - Docsen Online`;
+                
+                if (navigator.share) {
+                    navigator.share({ title: text, url })
+                        .catch(console.error);
+                } else {
+                    navigator.clipboard.writeText(url)
+                        .then(() => Toast.success('Lien copié !'))
+                        .catch(() => Toast.error('Impossible de copier'));
+                }
+            },
+
+            /**
+             * Bookmark article
+             */
+            bookmarkArticle() {
+                Toast.info('Fonctionnalité bientôt disponible');
+            }
+        };
+
+        // Initialize on DOM ready
+        document.addEventListener('DOMContentLoaded', () => {
+            Toast.init();
+            ArticlesPage.init();
+        });
+    </script>
+</body>
+</html>

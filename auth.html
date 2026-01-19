@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="Connexion et inscription - Docsen Online"
+    />
+    <meta name="theme-color" content="#0D7377" />
+
+    <!-- Preconnect for fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/layout.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
+    <link rel="stylesheet" href="assets/css/responsive.css" />
+
+    <title>Connexion - Docsen Online</title>
+
+    <style>
+      .auth-tabs {
+        display: flex;
+        gap: var(--space-2);
+      }
+
+      .auth-tabs__btn {
+        padding: var(--space-2) var(--space-4);
+        border-radius: var(--radius-full);
+        font-size: var(--font-size-sm);
+        font-weight: 500;
+        border: 2px solid transparent;
+        background-color: transparent;
+        color: var(--text-secondary);
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .auth-tabs__btn:hover {
+        color: var(--color-primary);
+      }
+
+      .auth-tabs__btn--active {
+        background-color: var(--color-primary);
+        color: white;
+        border-color: var(--color-primary);
+      }
+
+      .auth-tabs__btn--active:hover {
+        background-color: var(--color-primary-dark);
+        color: white;
+      }
+
+      .password-input {
+        position: relative;
+      }
+
+      .password-input__toggle {
+        position: absolute;
+        right: var(--space-3);
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        cursor: pointer;
+        padding: var(--space-1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .password-input__toggle:hover {
+        color: var(--text-secondary);
+      }
+
+      .password-input__toggle svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .password-input .form-input {
+        padding-right: var(--space-10);
+      }
+
+      @media (max-width: 480px) {
+        .form-row {
+          flex-direction: column;
+          gap: 0;
+        }
+
+        .auth-tabs {
+          gap: var(--space-1);
+        }
+
+        .auth-tabs__btn {
+          padding: var(--space-2) var(--space-3);
+          font-size: var(--font-size-xs);
+        }
+      }
+
+      /* Booking Notice Banner (shown when coming from booking flow) */
+      .booking-notice-banner {
+        display: flex;
+        align-items: center;
+        gap: var(--space-3);
+        padding: var(--space-3) var(--space-4);
+        background: linear-gradient(135deg, var(--color-primary-subtle) 0%, var(--color-primary-light) 100%);
+        border-radius: var(--radius-lg);
+        margin-bottom: var(--space-6);
+        border: 1px solid var(--color-primary-light);
+      }
+
+      .booking-notice-banner__icon {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--color-primary);
+        border-radius: var(--radius-md);
+        color: white;
+      }
+
+      .booking-notice-banner__icon svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .booking-notice-banner__content {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .booking-notice-banner__title {
+        font-size: var(--font-size-xs);
+        font-weight: var(--font-weight-semibold);
+        color: var(--color-primary-dark);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: var(--space-1);
+      }
+
+      .booking-notice-banner__text {
+        font-size: var(--font-size-sm);
+        font-weight: var(--font-weight-medium);
+        color: var(--text-primary);
+      }
+
+      /* ===========================================
+         SUCCESS STATE STYLES
+         =========================================== */
+
+      /* Header */
+      .success-header {
+        text-align: center;
+        margin-bottom: var(--space-6);
+      }
+
+      .success-header__icon {
+        width: 72px;
+        height: 72px;
+        margin: 0 auto var(--space-4);
+        background: linear-gradient(135deg, var(--color-success) 0%, #059669 100%);
+        border-radius: var(--radius-full);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+        animation: successPop 0.5s ease-out;
+      }
+
+      .success-header__icon svg {
+        width: 36px;
+        height: 36px;
+        color: white;
+      }
+
+      @keyframes successPop {
+        0% { transform: scale(0); opacity: 0; }
+        50% { transform: scale(1.1); }
+        100% { transform: scale(1); opacity: 1; }
+      }
+
+      .success-header__title {
+        font-size: var(--font-size-xl);
+        font-weight: var(--font-weight-bold);
+        color: var(--text-primary);
+        margin-bottom: var(--space-2);
+      }
+
+      .success-header__subtitle {
+        font-size: var(--font-size-sm);
+        color: var(--text-secondary);
+      }
+
+      /* Reference Number */
+      .success-reference {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-2);
+        padding: var(--space-3);
+        background-color: var(--color-gray-50);
+        border-radius: var(--radius-md);
+        margin-bottom: var(--space-5);
+      }
+
+      .success-reference__label {
+        font-size: var(--font-size-xs);
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .success-reference__code {
+        font-size: var(--font-size-sm);
+        font-weight: var(--font-weight-bold);
+        font-family: monospace;
+        color: var(--color-primary);
+        background-color: var(--color-primary-subtle);
+        padding: var(--space-1) var(--space-2);
+        border-radius: var(--radius-sm);
+      }
+
+      /* Appointment Card */
+      .success-appointment {
+        background-color: var(--bg-primary);
+        border: 1px solid var(--color-gray-100);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        margin-bottom: var(--space-5);
+      }
+
+      .success-appointment__datetime {
+        display: flex;
+        align-items: center;
+        gap: var(--space-3);
+        padding: var(--space-4);
+        background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+        color: white;
+      }
+
+      .success-appointment__date-icon {
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+        background-color: rgba(255, 255, 255, 0.2);
+        border-radius: var(--radius-md);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .success-appointment__date-icon svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      .success-appointment__datetime-content {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .success-appointment__time {
+        font-size: var(--font-size-xl);
+        font-weight: var(--font-weight-bold);
+        line-height: 1.2;
+      }
+
+      .success-appointment__date {
+        font-size: var(--font-size-sm);
+        opacity: 0.9;
+      }
+
+      .success-appointment__doctor,
+      .success-appointment__location {
+        display: flex;
+        align-items: center;
+        gap: var(--space-3);
+        padding: var(--space-4);
+        border-bottom: 1px solid var(--color-gray-100);
+      }
+
+      .success-appointment__location {
+        border-bottom: none;
+      }
+
+      .success-appointment__doctor-avatar {
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        background: linear-gradient(135deg, var(--color-primary-subtle) 0%, var(--color-primary-light) 100%);
+        border-radius: var(--radius-md);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--color-primary);
+      }
+
+      .success-appointment__doctor-avatar svg {
+        width: 22px;
+        height: 22px;
+      }
+
+      .success-appointment__doctor-info {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .success-appointment__doctor-name {
+        font-size: var(--font-size-base);
+        font-weight: var(--font-weight-semibold);
+        color: var(--text-primary);
+        margin-bottom: 2px;
+      }
+
+      .success-appointment__doctor-specialty {
+        font-size: var(--font-size-sm);
+        color: var(--color-primary);
+      }
+
+      .success-appointment__location-icon {
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        background-color: var(--color-gray-100);
+        border-radius: var(--radius-md);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-secondary);
+      }
+
+      .success-appointment__location-icon svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .success-appointment__location-info {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .success-appointment__location-name {
+        font-size: var(--font-size-sm);
+        font-weight: var(--font-weight-medium);
+        color: var(--text-primary);
+        margin-bottom: 2px;
+      }
+
+      .success-appointment__location-address {
+        font-size: var(--font-size-xs);
+        color: var(--text-muted);
+      }
+
+      /* Next Steps */
+      .success-steps {
+        margin-bottom: var(--space-5);
+      }
+
+      .success-steps__title {
+        font-size: var(--font-size-sm);
+        font-weight: var(--font-weight-semibold);
+        color: var(--text-primary);
+        margin-bottom: var(--space-3);
+      }
+
+      .success-steps__list {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
+      }
+
+      .success-steps__item {
+        display: flex;
+        align-items: center;
+        gap: var(--space-3);
+      }
+
+      .success-steps__number {
+        width: 24px;
+        height: 24px;
+        min-width: 24px;
+        background-color: var(--color-gray-100);
+        border-radius: var(--radius-full);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: var(--font-size-xs);
+        font-weight: var(--font-weight-bold);
+        color: var(--text-secondary);
+      }
+
+      .success-steps__text {
+        font-size: var(--font-size-sm);
+        color: var(--text-secondary);
+      }
+
+      /* Actions */
+      .success-actions {
+        margin-bottom: var(--space-4);
+      }
+
+      .success-actions__secondary {
+        display: flex;
+        justify-content: center;
+        gap: var(--space-4);
+        margin-top: var(--space-4);
+      }
+
+      .success-actions__link {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-2);
+        font-size: var(--font-size-sm);
+        font-weight: var(--font-weight-medium);
+        color: var(--text-secondary);
+        text-decoration: none;
+        padding: var(--space-2);
+        border-radius: var(--radius-md);
+        transition: all var(--transition-fast);
+        background: none;
+        border: none;
+        cursor: pointer;
+      }
+
+      .success-actions__link:hover {
+        color: var(--color-primary);
+        background-color: var(--color-primary-subtle);
+      }
+
+      .success-actions__link svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      /* Help Notice */
+      .success-help {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--space-2);
+        padding: var(--space-3);
+        background-color: var(--color-gray-50);
+        border-radius: var(--radius-md);
+        font-size: var(--font-size-xs);
+        color: var(--text-muted);
+      }
+
+      .success-help svg {
+        width: 16px;
+        height: 16px;
+        min-width: 16px;
+        margin-top: 1px;
+      }
+
+      .success-help a {
+        color: var(--color-primary);
+        font-weight: var(--font-weight-medium);
+        text-decoration: none;
+      }
+
+      .success-help a:hover {
+        text-decoration: underline;
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 480px) {
+        .success-header__icon {
+          width: 64px;
+          height: 64px;
+        }
+
+        .success-header__icon svg {
+          width: 32px;
+          height: 32px;
+        }
+
+        .success-header__title {
+          font-size: var(--font-size-lg);
+        }
+
+        .success-appointment__datetime {
+          padding: var(--space-3);
+        }
+
+        .success-appointment__date-icon {
+          width: 40px;
+          height: 40px;
+          min-width: 40px;
+        }
+
+        .success-appointment__time {
+          font-size: var(--font-size-lg);
+        }
+
+        .success-actions__secondary {
+          flex-direction: column;
+          gap: var(--space-2);
+        }
+
+        .success-actions__link {
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <!-- Header -->
+      <header class="page__header header">
+        <div class="container header__container">
+          <a href="index.html" class="header__back-btn" aria-label="Retour">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+          </a>
+
+          <a
+            href="index.html"
+            class="header__logo"
+            aria-label="Docsen Online - Accueil"
+          >
+            <svg
+              class="header__logo-icon"
+              viewBox="0 0 40 40"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <rect
+                width="40"
+                height="40"
+                rx="10"
+                fill="currentColor"
+                fill-opacity="0.1"
+              />
+              <path
+                d="M20 8C13.373 8 8 13.373 8 20C8 26.627 13.373 32 20 32C26.627 32 32 26.627 32 20C32 13.373 26.627 8 20 8ZM21.5 26H18.5V21.5H14V18.5H18.5V14H21.5V18.5H26V21.5H21.5V26Z"
+                fill="currentColor"
+              />
+            </svg>
+            <span class="header__logo-text">Docsen <span>Online</span></span>
+          </a>
+
+          <!-- Auth Tabs -->
+          <div class="auth-tabs">
+            <button
+              type="button"
+              class="auth-tabs__btn auth-tabs__btn--active"
+              id="loginTabBtn"
+              data-tab="login"
+            >
+              Connexion
+            </button>
+            <button
+              type="button"
+              class="auth-tabs__btn"
+              id="registerTabBtn"
+              data-tab="register"
+            >
+              Inscription
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="page__main">
+        <div class="auth-layout">
+          <!-- Login Form -->
+          <div class="auth-layout__card" id="loginSection" data-section="login">
+            <header class="auth-layout__header">
+              <div class="auth-layout__heading">
+                <div class="auth-layout__icon-wrapper">
+                  <svg
+                    class="auth-layout__icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    aria-hidden="true"
+                  >
+                    <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+                    <polyline points="10 17 15 12 10 7" />
+                    <line x1="15" y1="12" x2="3" y2="12" />
+                  </svg>
+                </div>
+                <h1 class="auth-layout__title">Connexion</h1>
+              </div>
+              <p class="auth-layout__subtitle">
+                Connectez-vous pour accéder à votre espace personnel
+              </p>
+            </header>
+
+            <form id="loginForm" novalidate>
+              <div class="form-group">
+                <label
+                  for="loginPhone"
+                  class="form-label form-label--required"
+                >
+                  Numéro de téléphone
+                </label>
+                <div class="phone-input">
+                  <div class="phone-input__prefix">
+                    <span>🇸🇳</span>
+                    <span>+221</span>
+                  </div>
+                  <input
+                    type="tel"
+                    id="loginPhone"
+                    class="form-input phone-input__input"
+                    placeholder="77 000 00 00"
+                    pattern="[0-9]{9}"
+                    maxlength="12"
+                    inputmode="numeric"
+                    autocomplete="tel-national"
+                    required
+                    aria-describedby="loginPhoneError"
+                  />
+                </div>
+                <p class="form-error hidden" id="loginPhoneError">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="12" y1="8" x2="12" y2="12" />
+                    <line x1="12" y1="16" x2="12.01" y2="16" />
+                  </svg>
+                  <span>Veuillez entrer un numéro valide</span>
+                </p>
+              </div>
+
+              <div class="form-group">
+                <label
+                  for="loginPassword"
+                  class="form-label form-label--required"
+                >
+                  Mot de passe
+                </label>
+                <div class="password-input">
+                  <input
+                    type="password"
+                    id="loginPassword"
+                    class="form-input"
+                    placeholder="Votre mot de passe"
+                    autocomplete="current-password"
+                    required
+                    aria-describedby="loginPasswordError"
+                  />
+                  <button
+                    type="button"
+                    class="password-input__toggle"
+                    aria-label="Afficher le mot de passe"
+                    data-toggle="loginPassword"
+                  >
+                    <svg
+                      class="icon-eye"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    <svg
+                      class="icon-eye-off hidden"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"
+                      />
+                      <line x1="1" y1="1" x2="23" y2="23" />
+                    </svg>
+                  </button>
+                </div>
+                <p class="form-error hidden" id="loginPasswordError">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="12" y1="8" x2="12" y2="12" />
+                    <line x1="12" y1="16" x2="12.01" y2="16" />
+                  </svg>
+                  <span>Mot de passe requis</span>
+                </p>
+              </div>
+
+              <div class="flex justify-end mb-4">
+                <a
+                  href="#"
+                  class="text-link"
+                  style="font-size: var(--font-size-sm)"
+                  id="forgotPasswordLink"
+                >
+                  Mot de passe oublié ?
+                </a>
+              </div>
+
+              <button
+                type="submit"
+                class="btn btn--primary btn--lg btn--block"
+                id="loginBtn"
+              >
+                Se connecter
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+
+              <p class="form-error hidden text-center mt-4" id="loginError">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="8" x2="12" y2="12" />
+                  <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
+                <span>Identifiants incorrects. Veuillez réessayer.</span>
+              </p>
+            </form>
+
+            <div class="divider divider--with-text mt-6">
+              <span class="divider__text">ou</span>
+            </div>
+
+            <button
+              type="button"
+              class="btn btn--secondary btn--block mt-4"
+              id="guestContinueBtn"
+            >
+              Continuer sans compte
+            </button>
+
+            <p class="text-center mt-6" style="font-size: var(--font-size-sm)">
+              Pas encore de compte ?
+              <button
+                type="button"
+                class="text-link"
+                id="goToRegisterLink"
+                style="
+                  background: none;
+                  border: none;
+                  cursor: pointer;
+                  font-size: inherit;
+                "
+              >
+                S'inscrire
+              </button>
+            </p>
+          </div>
+
+          <!-- Register Form -->
+          <div
+            class="auth-layout__card hidden"
+            id="registerSection"
+            data-section="register"
+          >
+            <header class="auth-layout__header">
+              <div class="auth-layout__heading">
+                <div class="auth-layout__icon-wrapper">
+                  <svg
+                    class="auth-layout__icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    aria-hidden="true"
+                  >
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <line x1="19" y1="8" x2="19" y2="14" />
+                    <line x1="22" y1="11" x2="16" y2="11" />
+                  </svg>
+                </div>
+                <h1 class="auth-layout__title">Inscription</h1>
+              </div>
+              <p class="auth-layout__subtitle">
+                Créez votre compte pour prendre vos rendez-vous facilement
+              </p>
+            </header>
+
+            <form id="registerForm" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label
+                    for="registerFirstName"
+                    class="form-label form-label--required"
+                  >
+                    Prénom
+                  </label>
+                  <input
+                    type="text"
+                    id="registerFirstName"
+                    class="form-input"
+                    placeholder="Votre prénom"
+                    autocomplete="given-name"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label
+                    for="registerLastName"
+                    class="form-label form-label--required"
+                  >
+                    Nom
+                  </label>
+                  <input
+                    type="text"
+                    id="registerLastName"
+                    class="form-input"
+                    placeholder="Votre nom"
+                    autocomplete="family-name"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label
+                  for="registerPhone"
+                  class="form-label form-label--required"
+                >
+                  Numéro de téléphone
+                </label>
+                <div class="phone-input">
+                  <div class="phone-input__prefix">
+                    <span>🇸🇳</span>
+                    <span>+221</span>
+                  </div>
+                  <input
+                    type="tel"
+                    id="registerPhone"
+                    class="form-input phone-input__input"
+                    placeholder="77 000 00 00"
+                    pattern="[0-9]{9}"
+                    maxlength="12"
+                    inputmode="numeric"
+                    autocomplete="tel-national"
+                    required
+                    aria-describedby="registerPhoneError"
+                  />
+                </div>
+                <p class="form-error hidden" id="registerPhoneError">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="12" y1="8" x2="12" y2="12" />
+                    <line x1="12" y1="16" x2="12.01" y2="16" />
+                  </svg>
+                  <span>Veuillez entrer un numéro valide</span>
+                </p>
+              </div>
+
+              <div class="form-group">
+                <label for="registerLocation" class="form-label">
+                  Quartier / Zone
+                </label>
+                <div class="search-bar">
+                  <svg
+                    class="search-bar__icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="10" r="3" />
+                    <path
+                      d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 7 8 11.7z"
+                    />
+                  </svg>
+                  <input
+                    type="text"
+                    id="registerLocation"
+                    class="form-input search-bar__input"
+                    placeholder="Ex: Plateau, Almadies..."
+                    autocomplete="address-level2"
+                    list="locationSuggestions"
+                  />
+                  <datalist id="locationSuggestions">
+                    <option value="Plateau"></option>
+                    <option value="Almadies"></option>
+                    <option value="Mermoz"></option>
+                    <option value="Sacré-Cœur"></option>
+                    <option value="Point E"></option>
+                    <option value="Médina"></option>
+                    <option value="Grand Yoff"></option>
+                    <option value="Parcelles Assainies"></option>
+                    <option value="Ouakam"></option>
+                    <option value="Fann"></option>
+                    <option value="Liberté"></option>
+                    <option value="Ngor"></option>
+                    <option value="Pikine"></option>
+                    <option value="Guédiawaye"></option>
+                    <option value="Rufisque"></option>
+                  </datalist>
+                </div>
+                <p class="form-helper">
+                  Pour vous suggérer des hôpitaux proches
+                </p>
+              </div>
+
+              <div class="form-group">
+                <label
+                  for="registerPassword"
+                  class="form-label form-label--required"
+                >
+                  Mot de passe
+                </label>
+                <div class="password-input">
+                  <input
+                    type="password"
+                    id="registerPassword"
+                    class="form-input"
+                    placeholder="Créez un mot de passe"
+                    autocomplete="new-password"
+                    minlength="6"
+                    required
+                    aria-describedby="registerPasswordHelp registerPasswordError"
+                  />
+                  <button
+                    type="button"
+                    class="password-input__toggle"
+                    aria-label="Afficher le mot de passe"
+                    data-toggle="registerPassword"
+                  >
+                    <svg
+                      class="icon-eye"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    <svg
+                      class="icon-eye-off hidden"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"
+                      />
+                      <line x1="1" y1="1" x2="23" y2="23" />
+                    </svg>
+                  </button>
+                </div>
+                <p class="form-helper" id="registerPasswordHelp">
+                  Minimum 6 caractères
+                </p>
+                <p class="form-error hidden" id="registerPasswordError">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="12" y1="8" x2="12" y2="12" />
+                    <line x1="12" y1="16" x2="12.01" y2="16" />
+                  </svg>
+                  <span>Le mot de passe doit contenir au moins 6 caractères</span>
+                </p>
+              </div>
+
+              <div class="form-group">
+                <label
+                  for="registerPasswordConfirm"
+                  class="form-label form-label--required"
+                >
+                  Confirmer le mot de passe
+                </label>
+                <div class="password-input">
+                  <input
+                    type="password"
+                    id="registerPasswordConfirm"
+                    class="form-input"
+                    placeholder="Confirmez votre mot de passe"
+                    autocomplete="new-password"
+                    required
+                    aria-describedby="registerPasswordConfirmError"
+                  />
+                  <button
+                    type="button"
+                    class="password-input__toggle"
+                    aria-label="Afficher le mot de passe"
+                    data-toggle="registerPasswordConfirm"
+                  >
+                    <svg
+                      class="icon-eye"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    <svg
+                      class="icon-eye-off hidden"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"
+                      />
+                      <line x1="1" y1="1" x2="23" y2="23" />
+                    </svg>
+                  </button>
+                </div>
+                <p class="form-error hidden" id="registerPasswordConfirmError">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="12" y1="8" x2="12" y2="12" />
+                    <line x1="12" y1="16" x2="12.01" y2="16" />
+                  </svg>
+                  <span>Les mots de passe ne correspondent pas</span>
+                </p>
+              </div>
+
+              <button
+                type="submit"
+                class="btn btn--success btn--lg btn--block"
+                id="registerBtn"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+                Créer mon compte
+              </button>
+
+              <p class="form-error hidden text-center mt-4" id="registerError">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="8" x2="12" y2="12" />
+                  <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
+                <span>Ce numéro est déjà utilisé</span>
+              </p>
+            </form>
+
+            <p
+              class="text-center mt-4"
+              style="font-size: var(--font-size-xs); color: var(--text-muted)"
+            >
+              En créant un compte, vous acceptez nos
+              <a href="#" style="color: var(--color-primary)"
+                >conditions d'utilisation</a
+              >
+              et notre
+              <a href="#" style="color: var(--color-primary)"
+                >politique de confidentialité</a
+              >.
+            </p>
+
+            <p class="text-center mt-4" style="font-size: var(--font-size-sm)">
+              Déjà un compte ?
+              <button
+                type="button"
+                class="text-link"
+                id="goToLoginLink"
+                style="
+                  background: none;
+                  border: none;
+                  cursor: pointer;
+                  font-size: inherit;
+                "
+              >
+                Se connecter
+              </button>
+            </p>
+          </div>
+
+          <!-- Success State -->
+          <div class="auth-layout__card hidden" id="successState">
+            <!-- Success Header -->
+            <div class="success-header">
+              <div class="success-header__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+              </div>
+              <h1 class="success-header__title">Rendez-vous confirmé</h1>
+              <p class="success-header__subtitle">Un SMS de confirmation vous sera envoyé</p>
+            </div>
+
+            <!-- Reference Number -->
+            <div class="success-reference">
+              <span class="success-reference__label">Référence</span>
+              <span class="success-reference__code" id="successReference">RDV-2026-001</span>
+            </div>
+
+            <!-- Appointment Card -->
+            <div class="success-appointment">
+              <!-- Date/Time Highlight -->
+              <div class="success-appointment__datetime">
+                <div class="success-appointment__date-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                </div>
+                <div class="success-appointment__datetime-content">
+                  <span class="success-appointment__time" id="successTime">10h30</span>
+                  <span class="success-appointment__date" id="successDate">Lundi 20 janvier 2026</span>
+                </div>
+              </div>
+
+              <!-- Doctor Info -->
+              <div class="success-appointment__doctor">
+                <div class="success-appointment__doctor-avatar">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M18 20a6 6 0 0 0-12 0" />
+                    <circle cx="12" cy="10" r="4" />
+                  </svg>
+                </div>
+                <div class="success-appointment__doctor-info">
+                  <p class="success-appointment__doctor-name" id="successDoctor">Dr. Amadou Diallo</p>
+                  <p class="success-appointment__doctor-specialty" id="successSpecialty">Médecine Générale</p>
+                </div>
+              </div>
+
+              <!-- Location -->
+              <div class="success-appointment__location">
+                <div class="success-appointment__location-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="12" cy="10" r="3" />
+                    <path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 7 8 11.7z" />
+                  </svg>
+                </div>
+                <div class="success-appointment__location-info">
+                  <p class="success-appointment__location-name" id="successHospital">Hôpital Principal de Dakar</p>
+                  <p class="success-appointment__location-address" id="successAddress">1 Avenue Nelson Mandela, Dakar</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Next Steps -->
+            <div class="success-steps">
+              <h3 class="success-steps__title">Prochaines étapes</h3>
+              <ul class="success-steps__list">
+                <li class="success-steps__item">
+                  <span class="success-steps__number">1</span>
+                  <span class="success-steps__text">Présentez-vous 10 min avant l'heure</span>
+                </li>
+                <li class="success-steps__item">
+                  <span class="success-steps__number">2</span>
+                  <span class="success-steps__text">Munissez-vous de votre carte d'identité</span>
+                </li>
+                <li class="success-steps__item">
+                  <span class="success-steps__number">3</span>
+                  <span class="success-steps__text">Apportez vos documents médicaux si nécessaire</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Actions -->
+            <div class="success-actions">
+              <button type="button" class="btn btn--primary btn--lg btn--block" id="addToCalendarBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                  <line x1="12" y1="14" x2="12" y2="18"></line>
+                  <line x1="10" y1="16" x2="14" y2="16"></line>
+                </svg>
+                Ajouter au calendrier
+              </button>
+              
+              <div class="success-actions__secondary">
+                <a href="index.html" class="success-actions__link">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                    <polyline points="9 22 9 12 15 12 15 22" />
+                  </svg>
+                  Retour à l'accueil
+                </a>
+                <button type="button" class="success-actions__link" id="shareAppointmentBtn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="18" cy="5" r="3"></circle>
+                    <circle cx="6" cy="12" r="3"></circle>
+                    <circle cx="18" cy="19" r="3"></circle>
+                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                  </svg>
+                  Partager
+                </button>
+              </div>
+            </div>
+
+            <!-- Help Notice -->
+            <div class="success-help">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+              <p>Besoin de modifier ou annuler ? <a href="tel:+221338000000">Appelez le 33 800 00 00</a></p>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Footer (simplified) -->
+      <footer
+        class="page__footer"
+        style="
+          background-color: var(--color-gray-100);
+          padding: var(--space-4) 0;
+        "
+      >
+        <div class="container text-center">
+          <p style="font-size: var(--font-size-xs); color: var(--text-muted)">
+            © 2026 Docsen Online •
+            <a href="#" style="color: var(--text-muted)">Aide</a>
+          </p>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <!-- Scripts -->
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/services.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script>
+      // Initialize auth page
+      document.addEventListener("DOMContentLoaded", function () {
+        if (typeof initAuthPage === "function") {
+          initAuthPage();
+        }
+      });
+    </script>
+  </body>
+</html>

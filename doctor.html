@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Prenez rendez-vous avec votre médecin - Docsen Online">
+    <meta name="theme-color" content="#0D7377">
+    
+    <!-- Preconnect for fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    
+    <title>Prendre rendez-vous - Docsen Online</title>
+</head>
+<body>
+    <div class="page">
+        <!-- Header -->
+        <header class="page__header header">
+            <div class="container header__container">
+                <a href="search.html" class="header__back-btn" aria-label="Retour aux résultats">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                </a>
+                
+                <h1 style="font-size: var(--font-size-base); font-weight: var(--font-weight-semibold);">
+                    Prendre rendez-vous
+                </h1>
+                
+                <div class="header__auth-btns">
+                    <a href="auth.html?section=login" class="header__auth-btn">
+                        Connexion
+                    </a>
+                    <a href="auth.html?section=register" class="header__auth-btn header__auth-btn--primary">
+                        Inscription
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="page__main">
+            <section class="section section--sm">
+                <div class="container">
+                    <div class="hospital-layout">
+                        <!-- Doctor Info -->
+                        <div class="hospital-layout__info">
+                            <!-- Doctor Header Card -->
+                            <div class="card">
+                                <div class="card__body">
+                                    <div class="doctor-header">
+                                        <div class="doctor-avatar" id="doctorAvatar">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                <path d="M18 20a6 6 0 0 0-12 0"/>
+                                                <circle cx="12" cy="10" r="4"/>
+                                            </svg>
+                                        </div>
+                                        <div class="doctor-header__content">
+                                            <h2 id="doctorName" class="doctor-header__name">
+                                                Dr. Amadou Diallo
+                                            </h2>
+                                            <p id="doctorSpecialty" class="doctor-header__specialty">
+                                                Médecine Générale
+                                            </p>
+                                            <div class="doctor-header__badges">
+                                                <span class="badge badge--success" id="availabilityBadge">
+                                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                        <circle cx="12" cy="12" r="10"/>
+                                                        <polyline points="12 6 12 12 16 14"/>
+                                                    </svg>
+                                                    Disponible
+                                                </span>
+                                                <span class="badge badge--info">
+                                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                                        <polyline points="22 4 12 14.01 9 11.01"/>
+                                                    </svg>
+                                                    Vérifié
+                                                </span>
+                                            </div>
+                                            <div class="doctor-header__rating" id="doctorRating">
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--color-warning)" stroke="var(--color-warning)" stroke-width="2" aria-hidden="true">
+                                                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                                                </svg>
+                                                <span>4.8</span>
+                                                <span class="text-muted">(245 avis)</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Hospital Info -->
+                            <div class="card">
+                                <div class="card__body">
+                                    <h3 class="section-title">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                            <path d="M12 6v4"/>
+                                            <path d="M14 14h-4"/>
+                                            <path d="M14 18h-4"/>
+                                            <path d="M14 8h-4"/>
+                                            <path d="M18 12h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2h2"/>
+                                            <path d="M18 22V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v18"/>
+                                        </svg>
+                                        Lieu de consultation
+                                    </h3>
+                                    
+                                    <div class="hospital-info">
+                                        <p class="hospital-info__name" id="hospitalName">Hôpital Principal de Dakar</p>
+                                        <p class="hospital-info__type" id="hospitalType">Centre Hospitalier Universitaire</p>
+                                        <p class="hospital-info__address" id="hospitalAddress">
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                <circle cx="12" cy="10" r="3"/>
+                                                <path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 7 8 11.7z"/>
+                                            </svg>
+                                            1 Avenue Nelson Mandela, Plateau, Dakar
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Contact & Details -->
+                            <div class="card">
+                                <div class="card__body">
+                                    <h3 class="section-title">Informations</h3>
+                                    
+                                    <div class="info-list">
+                                        <div class="info-item">
+                                            <div class="info-item__icon">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                                </svg>
+                                            </div>
+                                            <div class="info-item__content">
+                                                <p class="info-item__label">Téléphone</p>
+                                                <p class="info-item__value">
+                                                    <a href="tel:+221771234567" style="color: var(--color-primary);" id="doctorPhone">+221 77 123 45 67</a>
+                                                </p>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="info-item">
+                                            <div class="info-item__icon">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                    <rect x="2" y="4" width="20" height="16" rx="2"/>
+                                                    <path d="M12 8v4l3 2"/>
+                                                </svg>
+                                            </div>
+                                            <div class="info-item__content">
+                                                <p class="info-item__label">Expérience</p>
+                                                <p class="info-item__value" id="doctorExperience">15 ans d'expérience</p>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="info-item">
+                                            <div class="info-item__icon" style="background-color: var(--color-success-light);">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="var(--color-success)" stroke-width="2" aria-hidden="true">
+                                                    <line x1="12" y1="1" x2="12" y2="23"/>
+                                                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                                                </svg>
+                                            </div>
+                                            <div class="info-item__content">
+                                                <p class="info-item__label">Tarif consultation</p>
+                                                <p class="info-item__value" id="doctorFee">15 000 FCFA</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- About / Bio -->
+                            <div class="card">
+                                <div class="card__body">
+                                    <h3 class="section-title">À propos</h3>
+                                    <p id="doctorBio" style="font-size: var(--font-size-sm); color: var(--text-secondary); line-height: var(--line-height-relaxed);">
+                                        Le Dr. Amadou Diallo est médecin généraliste avec plus de 15 ans d'expérience. Il se spécialise dans la prise en charge globale des patients et la médecine préventive.
+                                    </p>
+                                    
+                                    <div class="languages-list" id="doctorLanguages" style="margin-top: var(--space-3);">
+                                        <span class="chip">Français</span>
+                                        <span class="chip">Wolof</span>
+                                        <span class="chip">Anglais</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Calendar Section -->
+                        <div class="hospital-layout__calendar">
+                            <div class="calendar" id="appointmentCalendar">
+                                <header class="calendar__header">
+                                    <h3 class="calendar__title" id="calendarTitle">Janvier 2026</h3>
+                                    <div class="calendar__nav">
+                                        <button type="button" class="calendar__nav-btn" id="prevMonth" aria-label="Mois précédent">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                <polyline points="15 18 9 12 15 6"></polyline>
+                                            </svg>
+                                        </button>
+                                        <button type="button" class="calendar__nav-btn" id="nextMonth" aria-label="Mois suivant">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                <polyline points="9 18 15 12 9 6"></polyline>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </header>
+                                
+                                <div class="calendar__days" id="calendarDays">
+                                    <span class="calendar__day-name">Lun</span>
+                                    <span class="calendar__day-name">Mar</span>
+                                    <span class="calendar__day-name">Mer</span>
+                                    <span class="calendar__day-name">Jeu</span>
+                                    <span class="calendar__day-name">Ven</span>
+                                    <span class="calendar__day-name">Sam</span>
+                                    <span class="calendar__day-name">Dim</span>
+                                    <!-- Calendar days will be generated by JavaScript -->
+                                </div>
+                                
+                                <!-- Time Slots -->
+                                <div class="time-slots" id="timeSlotsSection">
+                                    <header class="time-slots__header">
+                                        <h4 class="time-slots__title">Créneaux disponibles</h4>
+                                        <span class="time-slots__date" id="selectedDateLabel">Sélectionnez une date</span>
+                                    </header>
+                                    
+                                    <div class="time-slots__grid" id="timeSlotsGrid">
+                                        <!-- Time slots will be generated by JavaScript -->
+                                    </div>
+                                    
+                                    <div class="time-slots__empty" id="noSlotsMessage" style="display: none;">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                                            <line x1="9" y1="16" x2="15" y2="16"></line>
+                                        </svg>
+                                        <p>Aucun créneau disponible pour cette date</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Booking CTA -->
+                            <div class="mt-4">
+                                <button type="button" class="btn btn--primary btn--lg btn--block" id="bookAppointmentBtn" disabled>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                        <polyline points="22 4 12 14.01 9 11.01"/>
+                                    </svg>
+                                    Confirmer le rendez-vous
+                                </button>
+                                <p style="font-size: var(--font-size-xs); color: var(--text-muted); text-align: center; margin-top: var(--space-2);">
+                                    Confirmation gratuite par SMS
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="page__footer" style="background-color: var(--color-gray-100); padding: var(--space-4) 0;">
+            <div class="container text-center">
+                <p style="font-size: var(--font-size-xs); color: var(--text-muted);">
+                    © 2026 Docsen Online
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <!-- Confirmation Modal -->
+    <div class="overlay" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+        <div class="modal">
+            <header class="modal__header">
+                <h2 class="modal__title" id="confirmModalTitle">Confirmer votre rendez-vous</h2>
+                <button type="button" class="modal__close" id="closeConfirmModal" aria-label="Fermer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </header>
+            <div class="modal__body">
+                <!-- Booking Summary Card -->
+                <div class="booking-summary">
+                    <div class="booking-summary__item booking-summary__item--highlight">
+                        <div class="booking-summary__icon booking-summary__icon--success">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                            </svg>
+                        </div>
+                        <div class="booking-summary__content">
+                            <p class="booking-summary__label">Date et heure</p>
+                            <p class="booking-summary__value" id="confirmDateTime">Lundi 20 janvier à 10h30</p>
+                        </div>
+                    </div>
+                    <div class="booking-summary__item">
+                        <div class="booking-summary__icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M18 20a6 6 0 0 0-12 0"/>
+                                <circle cx="12" cy="10" r="4"/>
+                            </svg>
+                        </div>
+                        <div class="booking-summary__content">
+                            <p class="booking-summary__label">Médecin</p>
+                            <p class="booking-summary__value" id="confirmDoctor">Dr. Amadou Diallo</p>
+                            <p class="booking-summary__sublabel" id="confirmSpecialty">Médecine Générale</p>
+                        </div>
+                    </div>
+                    <div class="booking-summary__item">
+                        <div class="booking-summary__icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M12 6v4"/>
+                                <path d="M14 14h-4"/>
+                                <path d="M14 18h-4"/>
+                                <path d="M14 8h-4"/>
+                                <path d="M18 12h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2h2"/>
+                                <path d="M18 22V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v18"/>
+                            </svg>
+                        </div>
+                        <div class="booking-summary__content">
+                            <p class="booking-summary__label">Lieu</p>
+                            <p class="booking-summary__value" id="confirmHospital">Hôpital Principal de Dakar</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Auth notice (shown when not logged in) -->
+                <div class="booking-notice" id="authNotice">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="16" x2="12" y2="12"/>
+                        <line x1="12" y1="8" x2="12.01" y2="8"/>
+                    </svg>
+                    <p>Connectez-vous ou inscrivez-vous pour finaliser votre réservation</p>
+                </div>
+                
+                <!-- Confirmation notice (shown when logged in) -->
+                <div class="booking-notice booking-notice--success hidden" id="confirmNotice">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                    <p>Vous recevrez un SMS de confirmation avec les détails de votre rendez-vous</p>
+                </div>
+            </div>
+            <div class="modal__footer">
+                <a href="auth.html?redirect=doctor&action=booking" class="btn btn--primary btn--lg btn--block" id="proceedToAuth" data-action="auth">
+                    Continuer
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* Doctor Header Styles */
+        .doctor-header {
+            display: flex;
+            gap: var(--space-4);
+            align-items: flex-start;
+        }
+        
+        .doctor-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: var(--radius-lg);
+            background: linear-gradient(135deg, var(--color-primary-subtle) 0%, var(--color-primary-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .doctor-avatar svg {
+            width: 40px;
+            height: 40px;
+            color: var(--color-primary);
+        }
+        
+        .doctor-avatar--female {
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd9 100%);
+        }
+        
+        .doctor-avatar--female svg {
+            color: #c2185b;
+        }
+        
+        .doctor-header__content {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .doctor-header__name {
+            font-size: var(--font-size-lg);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--space-1);
+        }
+        
+        .doctor-header__specialty {
+            font-size: var(--font-size-sm);
+            color: var(--color-primary);
+            margin-bottom: var(--space-2);
+        }
+        
+        .doctor-header__badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-2);
+            margin-bottom: var(--space-2);
+        }
+        
+        .doctor-header__rating {
+            display: flex;
+            align-items: center;
+            gap: var(--space-1);
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-medium);
+        }
+        
+        .doctor-header__rating .text-muted {
+            color: var(--text-muted);
+            font-weight: normal;
+        }
+        
+        /* Hospital Info Card */
+        .hospital-info {
+            padding: var(--space-3);
+            background-color: var(--color-gray-50);
+            border-radius: var(--radius-md);
+        }
+        
+        .hospital-info__name {
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: var(--space-1);
+        }
+        
+        .hospital-info__type {
+            font-size: var(--font-size-xs);
+            color: var(--color-primary);
+            margin-bottom: var(--space-2);
+        }
+        
+        .hospital-info__address {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-1);
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+        }
+        
+        .hospital-info__address svg {
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        
+        /* Section Title */
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: var(--space-4);
+        }
+        
+        .section-title svg {
+            color: var(--color-primary);
+        }
+        
+        /* Languages List */
+        .languages-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-2);
+        }
+        
+        .languages-list .chip {
+            cursor: default;
+            font-size: var(--font-size-xs);
+        }
+        
+        /* Confirm sublabel */
+        .info-item__sublabel {
+            font-size: var(--font-size-xs);
+            color: var(--text-muted);
+            margin-top: var(--space-1);
+        }
+
+        /* ===========================================
+           BOOKING SUMMARY COMPONENT
+           Used in confirmation modal
+           =========================================== */
+        
+        .booking-summary {
+            background-color: var(--color-gray-50);
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            margin-bottom: var(--space-4);
+        }
+
+        .booking-summary__item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-3);
+            padding: var(--space-3) 0;
+            border-bottom: 1px solid var(--color-gray-100);
+        }
+
+        .booking-summary__item:first-child {
+            padding-top: 0;
+        }
+
+        .booking-summary__item:last-child {
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .booking-summary__item--highlight {
+            background-color: var(--color-success-light);
+            margin: calc(var(--space-4) * -1);
+            margin-bottom: var(--space-3);
+            padding: var(--space-4);
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+            border-bottom: none;
+        }
+
+        .booking-summary__icon {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--color-primary-subtle);
+            border-radius: var(--radius-md);
+            color: var(--color-primary);
+        }
+
+        .booking-summary__icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .booking-summary__icon--success {
+            background-color: var(--color-success);
+            color: white;
+        }
+
+        .booking-summary__content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .booking-summary__label {
+            font-size: var(--font-size-xs);
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: var(--space-1);
+        }
+
+        .booking-summary__item--highlight .booking-summary__label {
+            color: var(--color-success-dark);
+        }
+
+        .booking-summary__value {
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-semibold);
+            color: var(--text-primary);
+        }
+
+        .booking-summary__item--highlight .booking-summary__value {
+            font-size: var(--font-size-md);
+        }
+
+        .booking-summary__sublabel {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+            margin-top: var(--space-1);
+        }
+
+        /* Booking Notice */
+        .booking-notice {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-3);
+            padding: var(--space-3);
+            background-color: var(--color-info-light);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-4);
+        }
+
+        .booking-notice svg {
+            width: 20px;
+            height: 20px;
+            min-width: 20px;
+            color: var(--color-info);
+            margin-top: 2px;
+        }
+
+        .booking-notice p {
+            font-size: var(--font-size-sm);
+            color: var(--color-info-dark);
+            line-height: var(--line-height-relaxed);
+        }
+
+        .booking-notice--success {
+            background-color: var(--color-success-light);
+        }
+
+        .booking-notice--success svg {
+            color: var(--color-success);
+        }
+
+        .booking-notice--success p {
+            color: var(--color-success-dark);
+        }
+
+        /* Time slot selected animation */
+        .time-slot--selected {
+            animation: slotPulse 0.3s ease-out;
+        }
+
+        @keyframes slotPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+
+    <!-- Scripts -->
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/services.js"></script>
+    <script src="assets/js/calendar.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script>
+        // Initialize doctor page
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof initDoctorPage === 'function') {
+                initDoctorPage();
+            }
+        });
+    </script>
+</body>
+</html>
